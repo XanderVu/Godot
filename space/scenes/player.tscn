@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://blnaayegs0iub"]
+
+[ext_resource type="Texture2D" uid="uid://dk2120yyqvfw0" path="res://kenney_space-shooter-redux/PNG/playerShip1_red.png" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://b5bk54e3wqhs5" path="res://scenes/player.gd" id="1_g2els"]
+
+[node name="player" type="Node2D"]
+position = Vector2(-2, 0)
+script = ExtResource("1_g2els")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(2, 2)
+scale = Vector2(0.810212, 1.18219)
+texture = ExtResource("1_3vyb7")

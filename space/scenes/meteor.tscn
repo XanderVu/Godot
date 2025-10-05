@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://dql0k6i53eue2"]
+
+[ext_resource type="Texture2D" uid="uid://cni4fjvdopttl" path="res://kenney_space-shooter-redux/PNG/Meteors/meteorBrown_big1.png" id="1_tcwo0"]
+
+[node name="Meteor" type="Node2D"]
+
+[node name="RockThing" type="Sprite2D" parent="."]
+position = Vector2(345, 393)
+scale = Vector2(0.787129, 1.69048)
+texture = ExtResource("1_tcwo0")
