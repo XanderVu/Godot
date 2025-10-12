@@ -1,10 +1,18 @@
-[gd_scene load_steps=4 format=3 uid="uid://dbiiv65yflcva"]
+[gd_scene load_steps=7 format=3 uid="uid://dbiiv65yflcva"]
 
+[ext_resource type="Script" uid="uid://bv5ofwni38php" path="res://scenes/level.gd" id="1_mx8sn"]
 [ext_resource type="Texture2D" uid="uid://bv40na0ekgdxu" path="res://kenney_space-shooter-redux/Backgrounds/black.png" id="1_w8frs"]
 [ext_resource type="PackedScene" uid="uid://blnaayegs0iub" path="res://scenes/player.tscn" id="2_mx8sn"]
 [ext_resource type="PackedScene" uid="uid://dql0k6i53eue2" path="res://scenes/meteor.tscn" id="3_ppgk2"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w8frs"]
+size = Vector2(1574.88, 58)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mx8sn"]
+size = Vector2(78, 891.5)
+
 [node name="level" type="Node2D"]
+script = ExtResource("1_mx8sn")
 
 [node name="BG" type="Sprite2D" parent="."]
 position = Vector2(563, 349)
@@ -12,7 +20,42 @@ scale = Vector2(5.66406, 3.35156)
 texture = ExtResource("1_w8frs")
 
 [node name="player" parent="." instance=ExtResource("2_mx8sn")]
-position = Vector2(538, 464)
+position = Vector2(309, 247)
 
 [node name="Meteor" parent="." instance=ExtResource("3_ppgk2")]
 modulate = Color(0.357383, 0.664862, 0.316667, 1)
+
+[node name="borders" type="Node2D" parent="."]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="borders"]
+position = Vector2(-2, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="borders/StaticBody2D"]
+position = Vector2(582, -29)
+shape = SubResource("RectangleShape2D_w8frs")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="borders"]
+position = Vector2(-2, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="borders/StaticBody2D2"]
+position = Vector2(577, 676)
+shape = SubResource("RectangleShape2D_w8frs")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="borders"]
+position = Vector2(-2, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="borders/StaticBody2D3"]
+position = Vector2(1197, 354)
+shape = SubResource("RectangleShape2D_mx8sn")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="borders"]
+position = Vector2(-2, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="borders/StaticBody2D4"]
+position = Vector2(-40, 390)
+shape = SubResource("RectangleShape2D_mx8sn")
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

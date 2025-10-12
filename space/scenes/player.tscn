@@ -3,11 +3,15 @@
 [ext_resource type="Texture2D" uid="uid://dk2120yyqvfw0" path="res://kenney_space-shooter-redux/PNG/playerShip1_red.png" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://b5bk54e3wqhs5" path="res://scenes/player.gd" id="1_g2els"]
 
-[node name="player" type="Node2D"]
+[node name="player" type="CharacterBody2D"]
 position = Vector2(-2, 0)
 script = ExtResource("1_g2els")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="PlayerImage" type="Sprite2D" parent="."]
 position = Vector2(2, 2)
 scale = Vector2(0.810212, 1.18219)
 texture = ExtResource("1_3vyb7")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+position = Vector2(1, 1)
+polygon = PackedVector2Array(7, -42, 9, -14, 27, 2, 35, 2, 38, -2, 40, 29, 14, 35, 6, 47, 1, 46, -10, 35, -35, 28, -38, -1, -33, 2, -28, 3, -8, -11, -5, -43)
